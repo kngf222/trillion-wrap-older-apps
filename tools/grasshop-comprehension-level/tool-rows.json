@@ -1,0 +1,41 @@
+{
+  "records": [
+    {
+      "payload": {
+        "kind": "ai-tool-descriptor",
+        "id": "tool:grasshop-comprehension-level",
+        "label": "Name a comprehension level for a score",
+        "job": "Say which grasshop-app comprehension level a 0-100 score falls in",
+        "status": "active",
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["score"],
+          "properties": {
+            "score": { "type": "number", "description": "A score from 0 to 100" }
+          }
+        },
+        "invoke": {
+          "kind": "computer",
+          "capabilities": [],
+          "files": {
+            "package_files": [
+              {
+                "package": "grasshop-comprehension-level",
+                "paths": ["run.mjs", "comprehension.ts"],
+                "at": "/opt/grasshop-comprehension-level"
+              }
+            ]
+          },
+          "workdir": "/opt/grasshop-comprehension-level",
+          "internet": false,
+          "stdin": { "fill": { "from": "input" } },
+          "stdout": "json",
+          "argv": ["node", "/opt/grasshop-comprehension-level/run.mjs"]
+        },
+        "needs": { "expected_seconds": 5, "network_egress": false },
+        "placements": ["placement:your-computer"]
+      }
+    }
+  ]
+}

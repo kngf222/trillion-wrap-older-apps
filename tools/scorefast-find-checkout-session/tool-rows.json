@@ -1,0 +1,163 @@
+{
+  "records": [
+    {
+      "payload": {
+        "kind": "ai-tool-descriptor",
+        "id": "tool:scorefast-find-checkout-session",
+        "label": "Find a Stripe checkout session (test mode)",
+        "job": "Read one Stripe checkout session with app_scorefast's findCheckoutSession, using the Ethos test-mode key",
+        "status": "active",
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "session_id"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string",
+              "description": "A Stripe checkout session id, cs_test_..."
+            }
+          }
+        },
+        "invoke": {
+          "kind": "computer",
+          "capabilities": [],
+          "files": {
+            "package_files": [
+              {
+                "package": "scorefast-find-checkout-session",
+                "paths": [
+                  "run.mjs",
+                  "stripe.ts"
+                ],
+                "at": "/opt/scorefast-find-checkout-session"
+              },
+              {
+                "packages": [
+                  "node_modules/call-bind"
+                ],
+                "at": "/opt/node_modules/call-bind"
+              },
+              {
+                "packages": [
+                  "node_modules/define-data-property"
+                ],
+                "at": "/opt/node_modules/define-data-property"
+              },
+              {
+                "packages": [
+                  "node_modules/es-define-property"
+                ],
+                "at": "/opt/node_modules/es-define-property"
+              },
+              {
+                "packages": [
+                  "node_modules/es-errors"
+                ],
+                "at": "/opt/node_modules/es-errors"
+              },
+              {
+                "packages": [
+                  "node_modules/function-bind"
+                ],
+                "at": "/opt/node_modules/function-bind"
+              },
+              {
+                "packages": [
+                  "node_modules/get-intrinsic"
+                ],
+                "at": "/opt/node_modules/get-intrinsic"
+              },
+              {
+                "packages": [
+                  "node_modules/gopd"
+                ],
+                "at": "/opt/node_modules/gopd"
+              },
+              {
+                "packages": [
+                  "node_modules/has-property-descriptors"
+                ],
+                "at": "/opt/node_modules/has-property-descriptors"
+              },
+              {
+                "packages": [
+                  "node_modules/has-proto"
+                ],
+                "at": "/opt/node_modules/has-proto"
+              },
+              {
+                "packages": [
+                  "node_modules/has-symbols"
+                ],
+                "at": "/opt/node_modules/has-symbols"
+              },
+              {
+                "packages": [
+                  "node_modules/hasown"
+                ],
+                "at": "/opt/node_modules/hasown"
+              },
+              {
+                "packages": [
+                  "node_modules/object-inspect"
+                ],
+                "at": "/opt/node_modules/object-inspect"
+              },
+              {
+                "packages": [
+                  "node_modules/qs"
+                ],
+                "at": "/opt/node_modules/qs"
+              },
+              {
+                "packages": [
+                  "node_modules/set-function-length"
+                ],
+                "at": "/opt/node_modules/set-function-length"
+              },
+              {
+                "packages": [
+                  "node_modules/side-channel"
+                ],
+                "at": "/opt/node_modules/side-channel"
+              },
+              {
+                "packages": [
+                  "node_modules/stripe"
+                ],
+                "at": "/opt/node_modules/stripe"
+              }
+            ]
+          },
+          "workdir": "/opt/scorefast-find-checkout-session",
+          "internet": true,
+          "stdin": {
+            "fill": {
+              "from": "input"
+            }
+          },
+          "stdout": "json",
+          "argv": [
+            "node",
+            "/opt/scorefast-find-checkout-session/run.mjs"
+          ],
+          "credential_mounts": [
+            {
+              "secret_name": "stripe-ethos-performance-systems-secret-key-test",
+              "env": "STRIPE_SECRET_KEY"
+            }
+          ]
+        },
+        "needs": {
+          "expected_seconds": 10,
+          "network_egress": true
+        },
+        "placements": [
+          "placement:your-computer"
+        ]
+      }
+    }
+  ]
+}

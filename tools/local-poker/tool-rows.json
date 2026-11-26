@@ -1,0 +1,806 @@
+{
+  "records": [
+    {
+      "payload": {
+        "kind": "ai-tool-descriptor",
+        "id": "tool:local-poker-play-one-hand",
+        "label": "Play one hand of local poker",
+        "job": "Start local-poker's own server, seat the players, check or call to the showdown and say who won",
+        "status": "active",
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "players": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 8
+            },
+            "starting_chips": {
+              "type": "number"
+            }
+          }
+        },
+        "invoke": {
+          "kind": "computer",
+          "capabilities": [],
+          "files": {
+            "package_files": [
+              {
+                "package": "local-poker",
+                "paths": [
+                  "play-one-hand.mjs",
+                  "server/index.mjs",
+                  "vite.config.ts",
+                  "package.json"
+                ],
+                "at": "/opt/local-poker"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/code-frame"
+                ],
+                "at": "/opt/node_modules/@babel/code-frame"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/compat-data"
+                ],
+                "at": "/opt/node_modules/@babel/compat-data"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/core"
+                ],
+                "at": "/opt/node_modules/@babel/core"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/generator"
+                ],
+                "at": "/opt/node_modules/@babel/generator"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/helper-compilation-targets"
+                ],
+                "at": "/opt/node_modules/@babel/helper-compilation-targets"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/helper-globals"
+                ],
+                "at": "/opt/node_modules/@babel/helper-globals"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/helper-module-imports"
+                ],
+                "at": "/opt/node_modules/@babel/helper-module-imports"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/helper-module-transforms"
+                ],
+                "at": "/opt/node_modules/@babel/helper-module-transforms"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/helper-plugin-utils"
+                ],
+                "at": "/opt/node_modules/@babel/helper-plugin-utils"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/helper-string-parser"
+                ],
+                "at": "/opt/node_modules/@babel/helper-string-parser"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/helper-validator-identifier"
+                ],
+                "at": "/opt/node_modules/@babel/helper-validator-identifier"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/helper-validator-option"
+                ],
+                "at": "/opt/node_modules/@babel/helper-validator-option"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/helpers"
+                ],
+                "at": "/opt/node_modules/@babel/helpers"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/parser"
+                ],
+                "at": "/opt/node_modules/@babel/parser"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/plugin-transform-react-jsx-self"
+                ],
+                "at": "/opt/node_modules/@babel/plugin-transform-react-jsx-self"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/plugin-transform-react-jsx-source"
+                ],
+                "at": "/opt/node_modules/@babel/plugin-transform-react-jsx-source"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/template"
+                ],
+                "at": "/opt/node_modules/@babel/template"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/traverse"
+                ],
+                "at": "/opt/node_modules/@babel/traverse"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/types"
+                ],
+                "at": "/opt/node_modules/@babel/types"
+              },
+              {
+                "packages": [
+                  "node_modules/@esbuild/darwin-arm64"
+                ],
+                "at": "/opt/node_modules/@esbuild/darwin-arm64"
+              },
+              {
+                "packages": [
+                  "node_modules/@jridgewell/gen-mapping"
+                ],
+                "at": "/opt/node_modules/@jridgewell/gen-mapping"
+              },
+              {
+                "packages": [
+                  "node_modules/@jridgewell/remapping"
+                ],
+                "at": "/opt/node_modules/@jridgewell/remapping"
+              },
+              {
+                "packages": [
+                  "node_modules/@jridgewell/resolve-uri"
+                ],
+                "at": "/opt/node_modules/@jridgewell/resolve-uri"
+              },
+              {
+                "packages": [
+                  "node_modules/@jridgewell/sourcemap-codec"
+                ],
+                "at": "/opt/node_modules/@jridgewell/sourcemap-codec"
+              },
+              {
+                "packages": [
+                  "node_modules/@jridgewell/trace-mapping"
+                ],
+                "at": "/opt/node_modules/@jridgewell/trace-mapping"
+              },
+              {
+                "packages": [
+                  "node_modules/@rolldown/pluginutils"
+                ],
+                "at": "/opt/node_modules/@rolldown/pluginutils"
+              },
+              {
+                "packages": [
+                  "node_modules/@rollup/rollup-darwin-arm64"
+                ],
+                "at": "/opt/node_modules/@rollup/rollup-darwin-arm64"
+              },
+              {
+                "packages": [
+                  "node_modules/@vitejs/plugin-react"
+                ],
+                "at": "/opt/node_modules/@vitejs/plugin-react"
+              },
+              {
+                "packages": [
+                  "node_modules/baseline-browser-mapping"
+                ],
+                "at": "/opt/node_modules/baseline-browser-mapping"
+              },
+              {
+                "packages": [
+                  "node_modules/browserslist"
+                ],
+                "at": "/opt/node_modules/browserslist"
+              },
+              {
+                "packages": [
+                  "node_modules/caniuse-lite"
+                ],
+                "at": "/opt/node_modules/caniuse-lite"
+              },
+              {
+                "packages": [
+                  "node_modules/convert-source-map"
+                ],
+                "at": "/opt/node_modules/convert-source-map"
+              },
+              {
+                "packages": [
+                  "node_modules/debug"
+                ],
+                "at": "/opt/node_modules/debug"
+              },
+              {
+                "packages": [
+                  "node_modules/electron-to-chromium"
+                ],
+                "at": "/opt/node_modules/electron-to-chromium"
+              },
+              {
+                "packages": [
+                  "node_modules/esbuild"
+                ],
+                "at": "/opt/node_modules/esbuild"
+              },
+              {
+                "packages": [
+                  "node_modules/escalade"
+                ],
+                "at": "/opt/node_modules/escalade"
+              },
+              {
+                "packages": [
+                  "node_modules/fdir"
+                ],
+                "at": "/opt/node_modules/fdir"
+              },
+              {
+                "packages": [
+                  "node_modules/gensync"
+                ],
+                "at": "/opt/node_modules/gensync"
+              },
+              {
+                "packages": [
+                  "node_modules/js-tokens"
+                ],
+                "at": "/opt/node_modules/js-tokens"
+              },
+              {
+                "packages": [
+                  "node_modules/jsesc"
+                ],
+                "at": "/opt/node_modules/jsesc"
+              },
+              {
+                "packages": [
+                  "node_modules/json5"
+                ],
+                "at": "/opt/node_modules/json5"
+              },
+              {
+                "packages": [
+                  "node_modules/lru-cache"
+                ],
+                "at": "/opt/node_modules/lru-cache"
+              },
+              {
+                "packages": [
+                  "node_modules/ms"
+                ],
+                "at": "/opt/node_modules/ms"
+              },
+              {
+                "packages": [
+                  "node_modules/nanoid"
+                ],
+                "at": "/opt/node_modules/nanoid"
+              },
+              {
+                "packages": [
+                  "node_modules/node-releases"
+                ],
+                "at": "/opt/node_modules/node-releases"
+              },
+              {
+                "packages": [
+                  "node_modules/picocolors"
+                ],
+                "at": "/opt/node_modules/picocolors"
+              },
+              {
+                "packages": [
+                  "node_modules/picomatch"
+                ],
+                "at": "/opt/node_modules/picomatch"
+              },
+              {
+                "packages": [
+                  "node_modules/postcss"
+                ],
+                "at": "/opt/node_modules/postcss"
+              },
+              {
+                "packages": [
+                  "node_modules/react-refresh"
+                ],
+                "at": "/opt/node_modules/react-refresh"
+              },
+              {
+                "packages": [
+                  "node_modules/rollup"
+                ],
+                "at": "/opt/node_modules/rollup"
+              },
+              {
+                "packages": [
+                  "node_modules/semver"
+                ],
+                "at": "/opt/node_modules/semver"
+              },
+              {
+                "packages": [
+                  "node_modules/source-map-js"
+                ],
+                "at": "/opt/node_modules/source-map-js"
+              },
+              {
+                "packages": [
+                  "node_modules/tinyglobby"
+                ],
+                "at": "/opt/node_modules/tinyglobby"
+              },
+              {
+                "packages": [
+                  "node_modules/update-browserslist-db"
+                ],
+                "at": "/opt/node_modules/update-browserslist-db"
+              },
+              {
+                "packages": [
+                  "node_modules/vite"
+                ],
+                "at": "/opt/node_modules/vite"
+              },
+              {
+                "packages": [
+                  "node_modules/ws"
+                ],
+                "at": "/opt/node_modules/ws"
+              },
+              {
+                "packages": [
+                  "node_modules/yallist"
+                ],
+                "at": "/opt/node_modules/yallist"
+              }
+            ]
+          },
+          "workdir": "/opt/local-poker",
+          "internet": false,
+          "stdin": {
+            "fill": {
+              "from": "input"
+            }
+          },
+          "stdout": "json",
+          "argv": [
+            "node",
+            "/opt/local-poker/play-one-hand.mjs"
+          ]
+        },
+        "needs": {
+          "expected_seconds": 30,
+          "network_egress": false
+        },
+        "placements": [
+          "placement:your-computer"
+        ]
+      }
+    },
+    {
+      "payload": {
+        "kind": "ai-tool-descriptor",
+        "id": "tool:local-poker-start-the-table",
+        "label": "Start the local poker table",
+        "job": "Start local-poker's own server and answer with its address, leaving it running",
+        "status": "active",
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "port": {
+              "type": "number"
+            }
+          }
+        },
+        "invoke": {
+          "kind": "computer",
+          "capabilities": [],
+          "files": {
+            "package_files": [
+              {
+                "package": "local-poker",
+                "paths": [
+                  "start-the-table.mjs",
+                  "server/index.mjs",
+                  "vite.config.ts",
+                  "package.json"
+                ],
+                "at": "/opt/local-poker"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/code-frame"
+                ],
+                "at": "/opt/node_modules/@babel/code-frame"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/compat-data"
+                ],
+                "at": "/opt/node_modules/@babel/compat-data"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/core"
+                ],
+                "at": "/opt/node_modules/@babel/core"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/generator"
+                ],
+                "at": "/opt/node_modules/@babel/generator"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/helper-compilation-targets"
+                ],
+                "at": "/opt/node_modules/@babel/helper-compilation-targets"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/helper-globals"
+                ],
+                "at": "/opt/node_modules/@babel/helper-globals"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/helper-module-imports"
+                ],
+                "at": "/opt/node_modules/@babel/helper-module-imports"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/helper-module-transforms"
+                ],
+                "at": "/opt/node_modules/@babel/helper-module-transforms"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/helper-plugin-utils"
+                ],
+                "at": "/opt/node_modules/@babel/helper-plugin-utils"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/helper-string-parser"
+                ],
+                "at": "/opt/node_modules/@babel/helper-string-parser"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/helper-validator-identifier"
+                ],
+                "at": "/opt/node_modules/@babel/helper-validator-identifier"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/helper-validator-option"
+                ],
+                "at": "/opt/node_modules/@babel/helper-validator-option"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/helpers"
+                ],
+                "at": "/opt/node_modules/@babel/helpers"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/parser"
+                ],
+                "at": "/opt/node_modules/@babel/parser"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/plugin-transform-react-jsx-self"
+                ],
+                "at": "/opt/node_modules/@babel/plugin-transform-react-jsx-self"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/plugin-transform-react-jsx-source"
+                ],
+                "at": "/opt/node_modules/@babel/plugin-transform-react-jsx-source"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/template"
+                ],
+                "at": "/opt/node_modules/@babel/template"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/traverse"
+                ],
+                "at": "/opt/node_modules/@babel/traverse"
+              },
+              {
+                "packages": [
+                  "node_modules/@babel/types"
+                ],
+                "at": "/opt/node_modules/@babel/types"
+              },
+              {
+                "packages": [
+                  "node_modules/@esbuild/darwin-arm64"
+                ],
+                "at": "/opt/node_modules/@esbuild/darwin-arm64"
+              },
+              {
+                "packages": [
+                  "node_modules/@jridgewell/gen-mapping"
+                ],
+                "at": "/opt/node_modules/@jridgewell/gen-mapping"
+              },
+              {
+                "packages": [
+                  "node_modules/@jridgewell/remapping"
+                ],
+                "at": "/opt/node_modules/@jridgewell/remapping"
+              },
+              {
+                "packages": [
+                  "node_modules/@jridgewell/resolve-uri"
+                ],
+                "at": "/opt/node_modules/@jridgewell/resolve-uri"
+              },
+              {
+                "packages": [
+                  "node_modules/@jridgewell/sourcemap-codec"
+                ],
+                "at": "/opt/node_modules/@jridgewell/sourcemap-codec"
+              },
+              {
+                "packages": [
+                  "node_modules/@jridgewell/trace-mapping"
+                ],
+                "at": "/opt/node_modules/@jridgewell/trace-mapping"
+              },
+              {
+                "packages": [
+                  "node_modules/@rolldown/pluginutils"
+                ],
+                "at": "/opt/node_modules/@rolldown/pluginutils"
+              },
+              {
+                "packages": [
+                  "node_modules/@rollup/rollup-darwin-arm64"
+                ],
+                "at": "/opt/node_modules/@rollup/rollup-darwin-arm64"
+              },
+              {
+                "packages": [
+                  "node_modules/@vitejs/plugin-react"
+                ],
+                "at": "/opt/node_modules/@vitejs/plugin-react"
+              },
+              {
+                "packages": [
+                  "node_modules/baseline-browser-mapping"
+                ],
+                "at": "/opt/node_modules/baseline-browser-mapping"
+              },
+              {
+                "packages": [
+                  "node_modules/browserslist"
+                ],
+                "at": "/opt/node_modules/browserslist"
+              },
+              {
+                "packages": [
+                  "node_modules/caniuse-lite"
+                ],
+                "at": "/opt/node_modules/caniuse-lite"
+              },
+              {
+                "packages": [
+                  "node_modules/convert-source-map"
+                ],
+                "at": "/opt/node_modules/convert-source-map"
+              },
+              {
+                "packages": [
+                  "node_modules/debug"
+                ],
+                "at": "/opt/node_modules/debug"
+              },
+              {
+                "packages": [
+                  "node_modules/electron-to-chromium"
+                ],
+                "at": "/opt/node_modules/electron-to-chromium"
+              },
+              {
+                "packages": [
+                  "node_modules/esbuild"
+                ],
+                "at": "/opt/node_modules/esbuild"
+              },
+              {
+                "packages": [
+                  "node_modules/escalade"
+                ],
+                "at": "/opt/node_modules/escalade"
+              },
+              {
+                "packages": [
+                  "node_modules/fdir"
+                ],
+                "at": "/opt/node_modules/fdir"
+              },
+              {
+                "packages": [
+                  "node_modules/gensync"
+                ],
+                "at": "/opt/node_modules/gensync"
+              },
+              {
+                "packages": [
+                  "node_modules/js-tokens"
+                ],
+                "at": "/opt/node_modules/js-tokens"
+              },
+              {
+                "packages": [
+                  "node_modules/jsesc"
+                ],
+                "at": "/opt/node_modules/jsesc"
+              },
+              {
+                "packages": [
+                  "node_modules/json5"
+                ],
+                "at": "/opt/node_modules/json5"
+              },
+              {
+                "packages": [
+                  "node_modules/lru-cache"
+                ],
+                "at": "/opt/node_modules/lru-cache"
+              },
+              {
+                "packages": [
+                  "node_modules/ms"
+                ],
+                "at": "/opt/node_modules/ms"
+              },
+              {
+                "packages": [
+                  "node_modules/nanoid"
+                ],
+                "at": "/opt/node_modules/nanoid"
+              },
+              {
+                "packages": [
+                  "node_modules/node-releases"
+                ],
+                "at": "/opt/node_modules/node-releases"
+              },
+              {
+                "packages": [
+                  "node_modules/picocolors"
+                ],
+                "at": "/opt/node_modules/picocolors"
+              },
+              {
+                "packages": [
+                  "node_modules/picomatch"
+                ],
+                "at": "/opt/node_modules/picomatch"
+              },
+              {
+                "packages": [
+                  "node_modules/postcss"
+                ],
+                "at": "/opt/node_modules/postcss"
+              },
+              {
+                "packages": [
+                  "node_modules/react-refresh"
+                ],
+                "at": "/opt/node_modules/react-refresh"
+              },
+              {
+                "packages": [
+                  "node_modules/rollup"
+                ],
+                "at": "/opt/node_modules/rollup"
+              },
+              {
+                "packages": [
+                  "node_modules/semver"
+                ],
+                "at": "/opt/node_modules/semver"
+              },
+              {
+                "packages": [
+                  "node_modules/source-map-js"
+                ],
+                "at": "/opt/node_modules/source-map-js"
+              },
+              {
+                "packages": [
+                  "node_modules/tinyglobby"
+                ],
+                "at": "/opt/node_modules/tinyglobby"
+              },
+              {
+                "packages": [
+                  "node_modules/update-browserslist-db"
+                ],
+                "at": "/opt/node_modules/update-browserslist-db"
+              },
+              {
+                "packages": [
+                  "node_modules/vite"
+                ],
+                "at": "/opt/node_modules/vite"
+              },
+              {
+                "packages": [
+                  "node_modules/ws"
+                ],
+                "at": "/opt/node_modules/ws"
+              },
+              {
+                "packages": [
+                  "node_modules/yallist"
+                ],
+                "at": "/opt/node_modules/yallist"
+              }
+            ]
+          },
+          "workdir": "/opt/local-poker",
+          "internet": false,
+          "stdin": {
+            "fill": {
+              "from": "input"
+            }
+          },
+          "stdout": "json",
+          "argv": [
+            "node",
+            "/opt/local-poker/start-the-table.mjs"
+          ]
+        },
+        "needs": {
+          "expected_seconds": 20,
+          "network_egress": false
+        },
+        "placements": [
+          "placement:your-computer"
+        ]
+      }
+    }
+  ]
+}

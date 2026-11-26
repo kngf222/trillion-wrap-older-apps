@@ -1,0 +1,12 @@
+# Packages are pinned in pinned-files.json and fetched by the engine; a copied node_modules is never published.
+node_modules/
+.DS_Store
+# Keys live only in the Trillion vault; no key file is ever committed here.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials
+secrets

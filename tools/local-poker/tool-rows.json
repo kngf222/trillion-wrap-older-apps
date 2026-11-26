@@ -801,6 +801,68 @@
           "placement:your-computer"
         ]
       }
+    },
+    {
+      "payload": {
+        "kind": "ai-tool-descriptor",
+        "id": "tool:local-poker-play-one-hand-in-process",
+        "label": "Play one hand of local poker (in this process)",
+        "job": "Play one hand with local-poker's own game code inside the run, every player checking or calling, and say who won",
+        "status": "active",
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "players": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 8
+            },
+            "starting_chips": {
+              "type": "number"
+            }
+          }
+        },
+        "invoke": {
+          "kind": "computer",
+          "capabilities": [],
+          "files": {
+            "package_files": [
+              {
+                "package": "local-poker",
+                "paths": [
+                  "play-one-hand-in-process.mjs",
+                  "server/index.mjs",
+                  "in-process"
+                ],
+                "at": "/opt/local-poker"
+              }
+            ]
+          },
+          "workdir": "/opt/local-poker",
+          "internet": false,
+          "stdin": {
+            "fill": {
+              "from": "input"
+            }
+          },
+          "stdout": "json",
+          "argv": [
+            "node",
+            "/opt/local-poker/play-one-hand-in-process.mjs"
+          ]
+        },
+        "needs": {
+          "expected_seconds": 10,
+          "network_egress": false
+        },
+        "placements": [
+          "placement:your-computer"
+        ]
+      }
     }
   ]
 }

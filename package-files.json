@@ -822,5 +822,16 @@
       ],
       "at": "/opt/node_modules/yallist"
     }
+  ],
+  "tool:local-poker-play-one-hand-in-process": [
+    {
+      "package": "local-poker",
+      "paths": [
+        "play-one-hand-in-process.mjs",
+        "server/index.mjs",
+        "in-process"
+      ],
+      "at": "/opt/local-poker"
+    }
   ]
 }

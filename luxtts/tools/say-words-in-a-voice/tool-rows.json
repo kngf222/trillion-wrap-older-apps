@@ -1,0 +1,80 @@
+{
+  "records": [
+    {
+      "payload": {
+        "kind": "ai-tool-descriptor",
+        "id": "tool:say-words-in-a-voice",
+        "label": "Say words in a voice",
+        "job": "Say these words in the voice of this short recording, as a wav file (LuxTTS on this computer)",
+        "status": "active",
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "voice_file",
+            "out_file"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "voice_file": {
+              "type": "string",
+              "minLength": 1
+            },
+            "out_file": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "invoke": {
+          "kind": "computer",
+          "capabilities": [],
+          "files": {
+            "package_files": [
+              {
+                "package": "say-words-in-a-voice",
+                "paths": [
+                  "say.py"
+                ],
+                "at": "/opt/say-words-in-a-voice"
+              }
+            ]
+          },
+          "workdir": "/opt/say-words-in-a-voice",
+          "stdout": "json",
+          "stdin": {
+            "fill": {
+              "from": "input"
+            }
+          },
+          "argv": [
+            "luxtts-python",
+            "/opt/say-words-in-a-voice/say.py"
+          ],
+          "programs": {
+            "luxtts-python": {
+              "search": "python",
+              "search_path": [
+                "/Users/brianakhtar/dev/LuxTTS/.venv/bin"
+              ],
+              "runtime_read_dirs": [
+                "../lib"
+              ]
+            }
+          }
+        },
+        "needs": {
+          "expected_seconds": 30,
+          "network_egress": false
+        },
+        "placements": [
+          "placement:your-computer"
+        ]
+      }
+    }
+  ]
+}

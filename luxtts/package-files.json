@@ -1,0 +1,5 @@
+{
+  "tool:say-words-in-a-voice": [
+    { "package": "say-words-in-a-voice", "paths": ["say.py"], "at": "/opt/say-words-in-a-voice" }
+  ]
+}
